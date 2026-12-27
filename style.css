@@ -205,6 +205,54 @@ code {
   box-shadow: 0 0 0 4px rgba(31, 138, 91, 0.16);
 }
 
+.status-dot.dot-amber {
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(217, 138, 43, 0.2);
+}
+
+.coming-soon-panel {
+  background: var(--surface);
+  border: 1.5px dashed #CFC3B1;
+  border-radius: 22px;
+  padding: 42px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.cs-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  background: var(--gold-soft);
+  color: #8A4F0B;
+  border: 1px solid #EBC68E;
+  margin-bottom: 14px;
+}
+
+.cs-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.cs-desc {
+  margin: 0 auto 22px;
+  max-width: 560px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.cs-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .hero-title {
   margin: 0 0 14px;
   font-size: clamp(28px, 4.2vw, 42px);

@@ -4,9 +4,11 @@
   const { SHOP_CONFIG, CATEGORY_META, PRODUCTS, FAQS } = window.HTShopData;
 
   const elProductGrid = document.getElementById('product-grid');
+  const elComingSoonPanel = document.getElementById('coming-soon-panel');
   const elEmptyState = document.getElementById('empty-state');
   const elFilterBar = document.getElementById('filter-bar');
   const elSearchInput = document.getElementById('search-input');
+  const elSearchBox = elSearchInput ? elSearchInput.closest('.search-box') : null;
   const elFaqList = document.getElementById('faq-list');
 
   const elCreatorName = document.getElementById('creator-name');
@@ -74,16 +76,27 @@
     const itemId = params.get('item');
 
     if (from.startsWith('game')) {
-      highlightedId = 'libra-game-source';
-      elReferralText.textContent = '🎉 欢迎从《别让天秤翻车》来访！同款小游戏完整源码已为你置顶高亮';
-      elReferralBanner.classList.remove('hidden');
-      elBtnJumpFeatured.addEventListener('click', () => {
-        const card = document.querySelector(`[data-product-id="${highlightedId}"]`);
-        if (card) {
-          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(() => openCheckoutModal(highlightedId), 350);
-        }
-      });
+      const gameProduct = PRODUCTS.find((p) => p.featuredFrom === 'game');
+      if (gameProduct) {
+        highlightedId = gameProduct.id;
+        elReferralText.textContent = '🎉 欢迎从《别让天秤翻车》来访！相关作品已为你置顶高亮';
+        elReferralBanner.classList.remove('hidden');
+        elBtnJumpFeatured.addEventListener('click', () => {
+          const card = document.querySelector(`[data-product-id="${highlightedId}"]`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => openCheckoutModal(highlightedId), 350);
+          }
+        });
+      } else {
+        elReferralText.textContent = '🎉 欢迎从《别让天秤翻车》来访！小店正在筹备首批新作，先逛逛旗下免费站点吧';
+        elBtnJumpFeatured.textContent = '看旗下站点 ↓';
+        elReferralBanner.classList.remove('hidden');
+        elBtnJumpFeatured.addEventListener('click', () => {
+          const sec = document.getElementById('matrix');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     } else if (itemId) {
       const exists = PRODUCTS.find((p) => p.id === itemId);
       if (exists) {
@@ -95,6 +108,21 @@
 
   // Render product grid
   function renderProducts() {
+    if (PRODUCTS.length === 0) {
+      elProductGrid.innerHTML = '';
+      elProductGrid.classList.add('hidden');
+      elEmptyState.classList.add('hidden');
+      elFilterBar.classList.add('hidden');
+      if (elSearchBox) elSearchBox.classList.add('hidden');
+      if (elComingSoonPanel) elComingSoonPanel.classList.remove('hidden');
+      return;
+    }
+
+    elProductGrid.classList.remove('hidden');
+    elFilterBar.classList.remove('hidden');
+    if (elSearchBox) elSearchBox.classList.remove('hidden');
+    if (elComingSoonPanel) elComingSoonPanel.classList.add('hidden');
+
     const q = searchTerm.trim().toLowerCase();
     let list = PRODUCTS.filter((p) => {
       const catOk = activeCat === 'all' || p.category === activeCat;
@@ -264,9 +292,11 @@
     renderProducts();
   });
 
-  elBtnHeroContact.addEventListener('click', () => {
-    openCheckoutModal('custom-mvp-dev');
-  });
+  if (elBtnHeroContact) {
+    elBtnHeroContact.addEventListener('click', () => {
+      openCheckoutModal('custom-mvp-dev');
+    });
+  }
 
   elBtnModalClose.addEventListener('click', closeModal);
   elModal.addEventListener('click', (e) => {
